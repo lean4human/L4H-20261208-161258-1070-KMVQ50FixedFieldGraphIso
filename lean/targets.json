@@ -9,5 +9,35 @@
   "harness_revision": "abebdce16014650a62b105edfc9566425543bd7f",
   "repository": "lean4human/L4H-20261208-161258-1070-KMVQ50FixedFieldGraphIso",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every fixed finite field $K$, are the isomorphism problem for perfect evolution $K$-algebras given by dense structure matrices in supplied natural bases and finite simple graph isomorphism given by dense Boolean adjacency matrices polynomial-time many-one equivalent?\n\nGive a reduction in each direction. The forward reduction sends each structure matrix to a finite simple graph and must preserve and reflect isomorphism for every pair of valid input matrices, including matrices of different dimensions. The reverse reduction sends each graph to an invertible structure matrix and must preserve and reflect graph isomorphism.\n\nFor the forward construction, put $u=|K^\\times|$, $p=nu$ for a matrix of dimension $n$, and let $N$ be the number of output vertices. Require $N\\le 35u(n^2+1)$ and that the count of $p+4p^2$ core candidates plus $N^2$ Boolean cells be at most\n$$\n(u+4u^2)(n^2+1)+(35u(n^2+1))^2.\n$$\nFor the reverse construction, enumerate the $e$ undirected edges of a graph on $n$ vertices. Require an output of dimension $n+e$ with $n^2$ endpoint pairs scanned and $(n+e)^2$ field entries written. Their sum must be at most $n^2+(n+n^2)^2$. The Lean statement checks the two isomorphism equivalences, the reverse outputs' invertibility and these size and work counts. Polynomial bit time follows with fixed field tables and polynomial overhead for accessing dense inputs and the enumerated descriptions.",
+          "title": "Graph isomorphism equivalence for perfect evolution algebras over a fixed finite field (KMV Question 50, second part)",
+          "value": "The equivalence determines the exact complexity relative to graph isomorphism for each fixed field in the dense natural-coordinate model. The forward encoding retains the coefficient constraints on rescaling a natural basis, and the reverse reduction produces perfect inputs over the same field."
+        },
+        "zh": {
+          "statement": "对每个固定有限域 $K$，给定自然基下用稠密结构矩阵表示的完美演化 $K$-代数的同构问题，与用稠密布尔邻接矩阵表示的有限简单图的同构问题，是否在多项式时间多对一规约下等价？\n\n给出两个方向的规约。正向把每个结构矩阵映为有限简单图，要求任意两个合法输入矩阵所定义的代数同构，当且仅当输出图同构。两个输入矩阵的维数可以不同。反向把每个图映为可逆结构矩阵，要求两个输入图同构，当且仅当输出矩阵所定义的代数同构。\n\n正向构造中，设 $u=|K^\\times|$，维数为 $n$ 的输入对应 $p=nu$，输出顶点数为 $N$。要求 $N\\le 35u(n^2+1)$，并且 $p+4p^2$ 个核心顶点候选与 $N^2$ 个布尔矩阵项的总数至多为\n$$\n(u+4u^2)(n^2+1)+(35u(n^2+1))^2.\n$$\n反向构造中，枚举 $n$ 个顶点的图的 $e$ 条无向边。输出矩阵的维数为 $n+e$，扫描 $n^2$ 个端点对并写出 $(n+e)^2$ 个域元素，两项之和至多为 $n^2+(n+n^2)^2$。Lean 命题验证两向同构等价性、反向输出的可逆性以及这些规模和工作量计数。固定域的运算表以及访问稠密输入和枚举记录的多项式开销给出位复杂度的多项式时间界。",
+          "title": "固定有限域上完美演化代数同构与图同构的等价性（KMV 第 50 题第二问）",
+          "value": "该等价性确定了每个固定有限域上，稠密自然基坐标下的完美演化代数同构问题相对于图同构的复杂度。正向编码保留自然基缩放的系数约束，反向规约在同一个域上产生完美代数输入。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ivan Kaygorodov",
+          "Cándido Martín González",
+          "Antonio Viruel"
+        ],
+        "locator": "arXiv:2610.22248v1, §2.2.9, Question 50, second interrogative, p. 27. What is the complexity of the isomorphism problem for perfect evolution algebras over finite fields relative to graph isomorphism? §1.1, p. 3, defines natural bases and perfection. The fixed-field dense-input scope is documented in Problems/kmv-q50-finite-field-graph-isomorphism.md in TrureTuring at 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea.",
+        "path": "README.md",
+        "prior_credit": "The survey poses the finite-field comparison and cites Costoya, Ligouras, Tocino and Viruel as [43]. Their Definition 3.2 and Lemmas 3.3 and 3.6 give the incidence algebra, its invertibility and the graph-to-algebra isomorphism equivalence. TrureTuring gives the fixed-field algebra-to-graph reduction, the dense forms of both reductions, and machine-checked correctness and enumeration and output counts. The polynomial bit-time argument uses fixed tables and is given in prose in the Blueprint.",
+        "revision": "8e32420f38d993f0718d6a35e39e57a79a90f8a9",
+        "sha256": "682771b24648d80506414cf54270d6ad240a9fc6c20c395f5c8f27b0848bb3d2"
+      },
+      "state": "preparing",
+      "target_digest": "94acf0842c86d899f4ab0cc8cd5cb0d44b12c0dcf3673830120cbf5ce33eb363"
+    }
+  }
 }
