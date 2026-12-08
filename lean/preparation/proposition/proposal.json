@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The field $K$ is fixed for the entire reduction, including both inputs to each isomorphism comparison.",
+      "id": "fixed-finite-field",
+      "lean_fragment": "∀ (K : Type) [Field K] [Finite K],\n    let u := Nat.card Kˣ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Algebra isomorphisms are all $K$-linear multiplication-preserving bijections.",
+      "id": "perfect-algebra-isomorphism",
+      "lean_fragment": "∃ f : (I → K) ≃ₗ[K] (J → K), ∀ x y, f (C.toLin' (x * y)) = D.toLin' (f x * f y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Graph adjacency matrices are symmetric with zero diagonal, and graph isomorphisms are all adjacency-preserving vertex bijections.",
+      "id": "dense-simple-graphs",
+      "lean_fragment": "∃ f : Fin n ≃ Fin m, ∀ i j, G.adj i j = H.adj (f i) (f j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The forward reduction sends each structure matrix to a finite simple graph and must preserve and reflect isomorphism for every pair of valid input matrices, including matrices of different dimensions.",
+      "id": "algebra-to-graph",
+      "lean_fragment": "IsUnit C → IsUnit D →\n          (KMVQ50.algebraIso C D ↔ KMVQ50.graphIso (encode n C).2 (encode m D).2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the count of $p+4p^2$ core candidates plus $N^2$ Boolean cells",
+      "id": "forward-counts",
+      "lean_fragment": "(encode n C).1 ≤ 35 * u * (n * n + 1) ∧\n        n * u + 4 * (n * u) * (n * u) + (encode n C).1 ^ 2 ≤\n          (u + 4 * u ^ 2) * (n * n + 1) + (35 * u * (n * n + 1)) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reverse reduction sends each graph to an invertible structure matrix and must preserve and reflect graph isomorphism.",
+      "id": "graph-to-algebra",
+      "lean_fragment": "KMVQ50.graphIso G H ↔ KMVQ50.algebraIso (encode G) (encode H)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Require an output of dimension $n+e$ with $n^2$ endpoint pairs scanned and $(n+e)^2$ field entries written.",
+      "id": "reverse-output-and-counts",
+      "lean_fragment": "(∀ {n} (G : KMVQ50.DenseGraph n), IsUnit (encode G) ∧\n        n * n + (n + KMVQ50.edgeCount G) ^ 2 ≤ n * n + (n + n * n) ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8e32420f38d993f0718d6a35e39e57a79a90f8a9",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target asks for both dense reductions, two isomorphism equivalences, invertible reverse outputs, and explicit vertex, enumeration and cell counts. The written fixed-field argument gives polynomial bit time using constant-sized field tables and polynomial access costs. Serialized runtime still lacks a formal bound.",
+      "credit": "Ivan Kaygorodov, Cándido Martín González and Antonio Viruel posed Question 50 in arXiv:2610.22248v1, §2.2.9, p. 27. Cristina Costoya, Panagiote Ligouras, Alicia Tocino and Antonio Viruel gave the graph-to-algebra incidence construction and its correctness in Definition 3.2 and Lemmas 3.3 and 3.6 of Regular evolution algebras are universally finite. TrureTuring gives the fixed-field forward reduction and verifies both dense correctness results and the counts at revision 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea.",
+      "motivation": "A perfect evolution algebra has a natural basis unique up to permutation and nonzero rescaling. Comparing these algebras requires preserving the coefficient equations for the rescalings. The fixed-field case of Question 50 asks how this comparison relates to simple graph isomorphism.",
+      "statement": "For every fixed finite field $K$, are the isomorphism problem for perfect evolution $K$-algebras given by dense structure matrices in supplied natural bases and finite simple graph isomorphism given by dense Boolean adjacency matrices polynomial-time many-one equivalent?\n\nGive a reduction in each direction. The forward reduction sends each structure matrix to a finite simple graph and must preserve and reflect isomorphism for every pair of valid input matrices, including matrices of different dimensions. The reverse reduction sends each graph to an invertible structure matrix and must preserve and reflect graph isomorphism.\n\nFor the forward construction, put $u=|K^\\times|$, $p=nu$ for a matrix of dimension $n$, and let $N$ be the number of output vertices. Require $N\\le 35u(n^2+1)$ and that the count of $p+4p^2$ core candidates plus $N^2$ Boolean cells be at most\n$$\n(u+4u^2)(n^2+1)+(35u(n^2+1))^2.\n$$\nFor the reverse construction, enumerate the $e$ undirected edges of a graph on $n$ vertices. Require an output of dimension $n+e$ with $n^2$ endpoint pairs scanned and $(n+e)^2$ field entries written. Their sum must be at most $n^2+(n+n^2)^2$. The Lean statement checks the two isomorphism equivalences, the reverse outputs' invertibility and these size and work counts. Polynomial bit time follows with fixed field tables and polynomial overhead for accessing dense inputs and the enumerated descriptions.",
+      "title": "Graph isomorphism equivalence for perfect evolution algebras over a fixed finite field (KMV Question 50, second part)"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题要求两向稠密规约保持并反映同构、反向输出可逆，并给出顶点数、枚举数及输出项数的界。固定域的多项式位时间由固定域运算表及多项式访问开销的书面论证给出。序列化计算的运行时间界仍缺形式化。",
+      "credit": "Ivan Kaygorodov、Cándido Martín González 和 Antonio Viruel 在 arXiv:2610.22248v1 第 2.2.9 节第 27 页提出第 50 题。Cristina Costoya、Panagiote Ligouras、Alicia Tocino 和 Antonio Viruel 在《Regular evolution algebras are universally finite》定义 3.2 及引理 3.3、3.6 给出了从图到代数的关联构造及其正确性。TrureTuring 在固定提交 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea 给出了固定域的正向规约，并验证了两向稠密规约的正确性与计数。",
+      "motivation": "完美演化代数的自然基在置换和非零缩放意义下唯一。同构判定须保留这些缩放所满足的系数等式。第 50 题第二问询问这类判定与简单图同构的关系，本题取其中固定有限域的情形。",
+      "statement": "对每个固定有限域 $K$，给定自然基下用稠密结构矩阵表示的完美演化 $K$-代数的同构问题，与用稠密布尔邻接矩阵表示的有限简单图的同构问题，是否在多项式时间多对一规约下等价？\n\n给出两个方向的规约。正向把每个结构矩阵映为有限简单图，要求任意两个合法输入矩阵所定义的代数同构，当且仅当输出图同构。两个输入矩阵的维数可以不同。反向把每个图映为可逆结构矩阵，要求两个输入图同构，当且仅当输出矩阵所定义的代数同构。\n\n正向构造中，设 $u=|K^\\times|$，维数为 $n$ 的输入对应 $p=nu$，输出顶点数为 $N$。要求 $N\\le 35u(n^2+1)$，并且 $p+4p^2$ 个核心顶点候选与 $N^2$ 个布尔矩阵项的总数至多为\n$$\n(u+4u^2)(n^2+1)+(35u(n^2+1))^2.\n$$\n反向构造中，枚举 $n$ 个顶点的图的 $e$ 条无向边。输出矩阵的维数为 $n+e$，扫描 $n^2$ 个端点对并写出 $(n+e)^2$ 个域元素，两项之和至多为 $n^2+(n+n^2)^2$。Lean 命题验证两向同构等价性、反向输出的可逆性以及这些规模和工作量计数。固定域的运算表以及访问稠密输入和枚举记录的多项式开销给出位复杂度的多项式时间界。",
+      "title": "固定有限域上完美演化代数同构与图同构的等价性（KMV 第 50 题第二问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-161258-1070-KMVQ50FixedFieldGraphIso",
+  "review_scope": {
+    "boundary_cases": "Empty matrices and graphs and comparisons of different sizes are included. The field F₂, isolated vertices and graphs without edges are allowed.",
+    "correspondence": {
+      "conclusion": "One encoder in each direction witnesses the two isomorphism equivalences. Every reverse matrix is invertible. The size and work-count inequalities are those printed in the manuscript.",
+      "correspondence": "The frozen README reproduces the published English statement and assumptions. The Chinese text gives the same conditions. The formal target gives the stated Lean conditions on correctness and counts, and the blueprint gives the bit-cost argument for the concrete constructions.",
+      "definitions": "Matrix columns give the basis squares and the product C(x ⊙ y). Matrix invertibility is equivalent to perfection. Graphs are symmetric Boolean matrices with false diagonal. Algebra and graph isomorphisms are multiplicative linear and adjacency-preserving bijections respectively.",
+      "hypotheses": "Each K is an arbitrary fixed finite field. The forward inputs are invertible square matrices in supplied natural bases. The reverse inputs are arbitrary finite simple graphs. Dimensions may differ and can be zero.",
+      "reviewer": "site-review-KmrV9ws2xDJnL6N71oEMYGC58zzTWm3F5xPnm6Ve99M",
+      "scope": "The field size is constant in the registered dense-input problem. The survey does not fix this input convention or the explicit numerical bounds. Its first and third interrogatives and a uniform compact variable-field reduction are outside this proposition.",
+      "source_statement": "Question 50, §2.2.9, p. 27 of arXiv:2610.22248v1 asks in its second interrogative for the complexity of isomorphism of perfect evolution algebras over finite fields relative to graph isomorphism. The portal gives the dossier's fixed-field dense-input formulation."
+    },
+    "dependencies": "The frozen target compiles in Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The separately compiled proof imports the pinned FiniteFieldGraphIsomorphism module and proves every conjunct of wishpool_target_prop.",
+    "domains": "All fixed finite fields, square structure matrices in supplied natural coordinates, and undirected finite simple graphs represented by symmetric zero-diagonal Boolean matrices.",
+    "nonvacuity": "Identity matrices give inputs in every dimension. Edgeless and one-edge graphs on two vertices give a nonisomorphic pair.",
+    "preparer": "site-publication-8e32420f38d993f0718d6a35e39e57a79a90f8a9",
+    "reviewer": "site-review-KmrV9ws2xDJnL6N71oEMYGC58zzTWm3F5xPnm6Ve99M",
+    "source_sha256": "682771b24648d80506414cf54270d6ad240a9fc6c20c395f5c8f27b0848bb3d2",
+    "target_digest": "94acf0842c86d899f4ab0cc8cd5cb0d44b12c0dcf3673830120cbf5ce33eb363"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ivan Kaygorodov",
+      "Cándido Martín González",
+      "Antonio Viruel"
+    ],
+    "locator": "arXiv:2610.22248v1, §2.2.9, Question 50, second interrogative, p. 27. What is the complexity of the isomorphism problem for perfect evolution algebras over finite fields relative to graph isomorphism? §1.1, p. 3, defines natural bases and perfection. The fixed-field dense-input scope is documented in Problems/kmv-q50-finite-field-graph-isomorphism.md in TrureTuring at 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea.",
+    "path": "README.md",
+    "prior_credit": "The survey poses the finite-field comparison and cites Costoya, Ligouras, Tocino and Viruel as [43]. Their Definition 3.2 and Lemmas 3.3 and 3.6 give the incidence algebra, its invertibility and the graph-to-algebra isomorphism equivalence. TrureTuring gives the fixed-field algebra-to-graph reduction, the dense forms of both reductions, and machine-checked correctness and enumeration and output counts. The polynomial bit-time argument uses fixed tables and is given in prose in the Blueprint.",
+    "revision": "8e32420f38d993f0718d6a35e39e57a79a90f8a9",
+    "sha256": "682771b24648d80506414cf54270d6ad240a9fc6c20c395f5c8f27b0848bb3d2"
+  },
+  "source_digest": "682771b24648d80506414cf54270d6ad240a9fc6c20c395f5c8f27b0848bb3d2",
+  "sources": {
+    "README.md": {
+      "sha256": "682771b24648d80506414cf54270d6ad240a9fc6c20c395f5c8f27b0848bb3d2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Module.Equiv.Basic\nimport Mathlib.Data.List.ProdSigma\nimport Mathlib.LinearAlgebra.Matrix.ToLin\nimport Mathlib.SetTheory.Cardinal.NatCard\n\n/-- The entries of a dense adjacency matrix for a finite simple graph. -/\nstructure KMVQ50.DenseGraph (n : ℕ) where\n  adj : Matrix (Fin n) (Fin n) Bool\n  symm : ∀ i j, adj i j = adj j i\n  diag : ∀ i, adj i i = false\n\n/-- Count the edges by scanning all ordered pairs and retaining the upper triangle. -/\ndef KMVQ50.edgeCount {n : ℕ} (G : KMVQ50.DenseGraph n) : ℕ :=\n  ((List.finRange n ×ˢ List.finRange n).filterMap fun p =>\n    if h : p.1 < p.2 ∧ G.adj p.1 p.2 = true then\n      some (⟨p, h⟩ : { p : Fin n × Fin n // p.1 < p.2 ∧ G.adj p.1 p.2 = true })\n    else none).length\n\ndef KMVQ50.graphIso {n m : ℕ} (G : KMVQ50.DenseGraph n) (H : KMVQ50.DenseGraph m) : Prop :=\n  ∃ f : Fin n ≃ Fin m, ∀ i j, G.adj i j = H.adj (f i) (f j)\n\n/-- Column i of C gives the coordinates of the square of natural basis vector i. -/\ndef KMVQ50.algebraIso {K I J : Type*} [Field K] [Fintype I] [Fintype J]\n    [DecidableEq I] [DecidableEq J] (C : Matrix I I K) (D : Matrix J J K) : Prop :=\n  ∃ f : (I → K) ≃ₗ[K] (J → K), ∀ x y, f (C.toLin' (x * y)) = D.toLin' (f x * f y)\n\n/-- Vertex coordinates are followed by one coordinate for each edge. -/\nabbrev KMVQ50.IncidenceIndices {n : ℕ} (G : KMVQ50.DenseGraph n) :=\n  Fin n ⊕ Fin (KMVQ50.edgeCount G)\n\n/-- Correctness and work counts for both reductions in the fixed-field part of Question 50.\nThe forward count is the number of core candidates plus the number of output cells.\nThe reverse count is the number of endpoint pairs scanned plus the number of output cells. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] [Finite K],\n    let u := Nat.card Kˣ\n    (∃ encode : ∀ n, Matrix (Fin n) (Fin n) K → Σ N : ℕ, KMVQ50.DenseGraph N,\n      (∀ {n m} (C : Matrix (Fin n) (Fin n) K) (D : Matrix (Fin m) (Fin m) K),\n        IsUnit C → IsUnit D →\n          (KMVQ50.algebraIso C D ↔ KMVQ50.graphIso (encode n C).2 (encode m D).2)) ∧\n      (∀ n (C : Matrix (Fin n) (Fin n) K),\n        (encode n C).1 ≤ 35 * u * (n * n + 1) ∧\n        n * u + 4 * (n * u) * (n * u) + (encode n C).1 ^ 2 ≤\n          (u + 4 * u ^ 2) * (n * n + 1) + (35 * u * (n * n + 1)) ^ 2)) ∧\n    (∃ encode : ∀ {n} (G : KMVQ50.DenseGraph n),\n        Matrix (KMVQ50.IncidenceIndices G) (KMVQ50.IncidenceIndices G) K,\n      (∀ {n} (G : KMVQ50.DenseGraph n), IsUnit (encode G) ∧\n        n * n + (n + KMVQ50.edgeCount G) ^ 2 ≤ n * n + (n + n * n) ^ 2) ∧\n      (∀ {n m} (G : KMVQ50.DenseGraph n) (H : KMVQ50.DenseGraph m),\n        KMVQ50.graphIso G H ↔ KMVQ50.algebraIso (encode G) (encode H)))\n",
+    "state": "preparing",
+    "target_digest": "94acf0842c86d899f4ab0cc8cd5cb0d44b12c0dcf3673830120cbf5ce33eb363"
+  },
+  "target_id": "proposition"
+}
