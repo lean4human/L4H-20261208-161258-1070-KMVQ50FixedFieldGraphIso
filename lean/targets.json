@@ -24,6 +24,30 @@
           "value": "该等价性确定了每个固定有限域上，稠密自然基坐标下的完美演化代数同构问题相对于图同构的复杂度。正向编码保留自然基缩放的系数约束，反向规约在同一个域上产生完美代数输入。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty matrices and graphs and comparisons of different sizes are included. The field F₂, isolated vertices and graphs without edges are allowed.",
+        "correspondence": {
+          "conclusion": "One encoder in each direction witnesses the two isomorphism equivalences. Every reverse matrix is invertible. The size and work-count inequalities are those printed in the manuscript.",
+          "correspondence": "The frozen README reproduces the published English statement and assumptions. The Chinese text gives the same conditions. The formal target gives the stated Lean conditions on correctness and counts, and the blueprint gives the bit-cost argument for the concrete constructions.",
+          "definitions": "Matrix columns give the basis squares and the product C(x ⊙ y). Matrix invertibility is equivalent to perfection. Graphs are symmetric Boolean matrices with false diagonal. Algebra and graph isomorphisms are multiplicative linear and adjacency-preserving bijections respectively.",
+          "hypotheses": "Each K is an arbitrary fixed finite field. The forward inputs are invertible square matrices in supplied natural bases. The reverse inputs are arbitrary finite simple graphs. Dimensions may differ and can be zero.",
+          "reviewer": "site-review-KmrV9ws2xDJnL6N71oEMYGC58zzTWm3F5xPnm6Ve99M",
+          "scope": "The field size is constant in the registered dense-input problem. The survey does not fix this input convention or the explicit numerical bounds. Its first and third interrogatives and a uniform compact variable-field reduction are outside this proposition.",
+          "source_statement": "Question 50, §2.2.9, p. 27 of arXiv:2610.22248v1 asks in its second interrogative for the complexity of isomorphism of perfect evolution algebras over finite fields relative to graph isomorphism. The portal gives the dossier's fixed-field dense-input formulation."
+        },
+        "dependencies": "The frozen target compiles in Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The separately compiled proof imports the pinned FiniteFieldGraphIsomorphism module and proves every conjunct of wishpool_target_prop.",
+        "domains": "All fixed finite fields, square structure matrices in supplied natural coordinates, and undirected finite simple graphs represented by symmetric zero-diagonal Boolean matrices.",
+        "evidence": {
+          "audit_sha256": "3cc0dd60e2596d681812d25a7d996a29cdc1f616abde74b20bc060ce5e42e862",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d114b90f29658481068f5a2842192e450dc1f61b41b88695368fab00cf82df8f"
+        },
+        "nonvacuity": "Identity matrices give inputs in every dimension. Edgeless and one-edge graphs on two vertices give a nonisomorphic pair.",
+        "preparer": "site-publication-8e32420f38d993f0718d6a35e39e57a79a90f8a9",
+        "reviewer": "site-review-KmrV9ws2xDJnL6N71oEMYGC58zzTWm3F5xPnm6Ve99M",
+        "source_sha256": "682771b24648d80506414cf54270d6ad240a9fc6c20c395f5c8f27b0848bb3d2",
+        "target_digest": "94acf0842c86d899f4ab0cc8cd5cb0d44b12c0dcf3673830120cbf5ce33eb363"
+      },
       "source": {
         "authors": [
           "Ivan Kaygorodov",
@@ -36,7 +60,7 @@
         "revision": "8e32420f38d993f0718d6a35e39e57a79a90f8a9",
         "sha256": "682771b24648d80506414cf54270d6ad240a9fc6c20c395f5c8f27b0848bb3d2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "94acf0842c86d899f4ab0cc8cd5cb0d44b12c0dcf3673830120cbf5ce33eb363"
     }
   }

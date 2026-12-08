@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The field F₂ has a single unit. Sizes are arbitrary natural numbers.",
+      "clause": "fixed-finite-field",
+      "conclusion": "A single pair of encoders serves all input dimensions over each K.",
+      "definitions": "Nat.card Kˣ counts nonzero field elements. A finite field in any universe has an isomorphic presentation on Fin q.",
+      "dependencies": "Mathlib supplies Field, Finite and Nat.card. The witness uses a single generator and unit enumeration for each K.",
+      "hypotheses": "Each K carries Field and Finite instances. The written bit-time argument fixes field operations, equality and a unit table at that K.",
+      "nonvacuity": "The unit 1 exists in every finite field and identity matrices give valid inputs.",
+      "quantifiers": "Both encoder existentials occur within the universal finite-field quantifier and outside the comparisons of input pairs.",
+      "scope_and_credit": "This fixed-field formulation of KMV Question 50, second interrogative, follows the TrureTuring dossier. A compact field description as part of the input is outside its scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The vector spaces can initially have different dimensions. An isomorphism forces equal dimension, including at dimension zero.",
+      "clause": "perfect-algebra-isomorphism",
+      "conclusion": "algebraIso compares by arbitrary multiplicative K-linear bijections.",
+      "definitions": "The product is C applied to the pointwise product x * y. Column i gives the coordinates of the i-th basis square. The survey writes these coefficients in row i.",
+      "dependencies": "Mathlib supplies LinearEquiv, pointwise multiplication and Matrix.toLin'. The upstream matrixProduct and Isomorphic give the same predicate.",
+      "hypotheses": "IsUnit C and IsUnit D give perfection for forward inputs. The basis squares span the products by mixed-product vanishing, so their coordinate matrix is invertible exactly when they span the algebra.",
+      "nonvacuity": "The identity matrix gives a perfect algebra in each positive dimension and the identity linear equivalence gives self-isomorphism.",
+      "quantifiers": "An arbitrary linear equivalence is tested for preserving products of every pair of vectors.",
+      "scope_and_credit": "Natural bases and perfection follow §1.1, p. 3 of the KMV survey.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph, edgeless graphs and isolated vertices are included.",
+      "clause": "dense-simple-graphs",
+      "conclusion": "Equality of adjacency bits preserves and reflects adjacency under the bijection.",
+      "definitions": "DenseGraph packages a Boolean adjacency matrix, symmetry and false diagonal.",
+      "dependencies": "The adapter to Mathlib SimpleGraph defines adjacency by a true entry and translates graph isomorphisms in both directions.",
+      "hypotheses": "The simple graph conditions are required on both graph inputs.",
+      "nonvacuity": "The edge and edgeless graph on two vertices give a nonisomorphic pair.",
+      "quantifiers": "The vertex bijection is between independent sizes, with equality tested at every ordered pair.",
+      "scope_and_credit": "The dense Boolean representation is the one used in the fixed-field development.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The construction includes size zero and the trivial unit group. Loops in a directed relation are encoded by the same loopless graph gadgets.",
+      "clause": "algebra-to-graph",
+      "conclusion": "Algebra isomorphism holds exactly when the two dense output graphs are isomorphic.",
+      "definitions": "The encoder returns the number of output vertices and a dense graph. The adapter encodes two relations on basis indices decorated by field units using ordinary simple graph gadgets.",
+      "dependencies": "matrix_isomorphic_iff_graph chooses a common generator, graphAdjacency_correct identifies the Boolean output, and dense_graph_reduction gives the equivalence.",
+      "hypotheses": "The forward correctness comparison applies when both inputs are invertible. The upstream theorem uses invertibility of D.",
+      "nonvacuity": "Valid inputs exist at every size and the equivalence decides both positive and negative comparisons relative to graph isomorphism.",
+      "quantifiers": "One encoder works across all sizes n and m and all pairs of structure matrices over the chosen field.",
+      "scope_and_credit": "TrureTuring gives the fixed-field forward direction at the pinned FiniteFieldGraphIsomorphism.lean revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the constructed enumeration is empty and the bound allows that case.",
+      "clause": "forward-counts",
+      "conclusion": "The vertex bound and combined count bound match the displayed formulas.",
+      "definitions": "The list tests p original points and 4p² descriptions from two colours, two roles and an ordered pair of points. The square Boolean output has N² entries.",
+      "dependencies": "graph_vertex_bound, graphAdjacency_correct and forwardWork_bound give the bounds, with the exact coreCandidates length used in the adapter.",
+      "hypotheses": "The inequalities apply to every matrix, including singular matrices. The finite field fixes u.",
+      "nonvacuity": "At n > 0 the actual output vertex count enters both inequalities.",
+      "quantifiers": "Both inequalities hold for each dimension and each matrix.",
+      "scope_and_credit": "The bounds are from TrureTuring. Formal serialized running time remains a gap beyond these counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The edge block is empty for edgeless graphs, and the empty graph gives an empty matrix. The construction is valid in characteristic two.",
+      "clause": "graph-to-algebra",
+      "conclusion": "The output algebras are perfect and are isomorphic exactly when the input graphs are isomorphic.",
+      "definitions": "The output uses a vertex-edge incidence block over two identity diagonal blocks. Vertex basis elements square to themselves. Edge squares include their own basis vector and the two endpoints.",
+      "dependencies": "The proof uses incidenceArray and dense_incidence_reduction and transfers the simple graph isomorphism equivalence to the frozen Boolean predicate.",
+      "hypotheses": "Inputs can be any DenseGraph. The preceding conjunct requires invertibility of every output.",
+      "nonvacuity": "A one-edge graph gives an incidence column containing two endpoint entries in addition to its diagonal entry.",
+      "quantifiers": "One reverse encoder for each K works for all G and H, with independent numbers of vertices.",
+      "scope_and_credit": "Costoya, Ligouras, Tocino and Viruel give the incidence construction, regularity and equivalence in Definition 3.2 and Lemmas 3.3 and 3.6. TrureTuring gives the dense form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For e = 0 the edge part is empty. At n = 0 both counts vanish.",
+      "clause": "reverse-output-and-counts",
+      "conclusion": "Each output is a matrix unit, and the scan and dense entries fit the stated polynomial count.",
+      "definitions": "edgeCount retains adjacent pairs with the first endpoint strictly less than the second. IncidenceIndices is Fin n plus Fin e, giving dimension n + e.",
+      "dependencies": "The frozen edge count is compatible with edgePairs in the adapter. dense_incidence_reduction proves output invertibility and the bound.",
+      "hypotheses": "Symmetry and the false diagonal ensure this scan counts each undirected edge once.",
+      "nonvacuity": "For a graph with at least one edge the edge coordinates contribute to the dimension and cell count.",
+      "quantifiers": "Invertibility and the combined count bound apply separately to each graph.",
+      "scope_and_credit": "The dimension follows the 2022 incidence construction. The dense scan and cell counts follow the pinned TrureTuring development.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d114b90f29658481068f5a2842192e450dc1f61b41b88695368fab00cf82df8f",
+  "repository": "lean4human/L4H-20261208-161258-1070-KMVQ50FixedFieldGraphIso",
+  "reviewer_operation": "site-review-KmrV9ws2xDJnL6N71oEMYGC58zzTWm3F5xPnm6Ve99M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the three interrogatives of Question 50 and the definitions in §1.1 in the fixed survey. The registered scope is the second interrogative for each fixed finite field in supplied dense natural coordinates. The seven anchors cover the domains, both isomorphism comparisons, output invertibility and both sets of stated counts. The frozen Lean target formalizes the advertised correctness and count conditions. The written fixed-table bit-cost argument applies to the concrete constructions. The attribution distinguishes the question, the 2022 reverse construction and the later fixed-field formal development.",
+  "source_digest": "682771b24648d80506414cf54270d6ad240a9fc6c20c395f5c8f27b0848bb3d2",
+  "target_id": "proposition"
+}
